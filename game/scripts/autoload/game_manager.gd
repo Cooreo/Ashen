@@ -13,12 +13,14 @@ var kills: int = 0
 var parries_landed: int = 0
 var elapsed_time: float = 0.0
 var ashen_gauge: float = 0.0
+var restart_on_load: bool = false
 var _hitstop_active: bool = false
 
 
 func _ready() -> void:
 	SignalBus.hitstop_requested.connect(trigger_hitstop)
 	SignalBus.parry_succeeded.connect(_on_parry_succeeded)
+	SignalBus.enemy_killed.connect(_on_enemy_killed)
 
 
 func _process(delta: float) -> void:
@@ -74,3 +76,8 @@ func set_state(new_state: GameState) -> void:
 func _on_parry_succeeded(_world_pos: Vector2, _attacker: Node) -> void:
 	parries_landed += 1
 	add_ashen_gauge(PARRY_GAUGE_GAIN)
+
+
+func _on_enemy_killed(_enemy: Node, _world_pos: Vector2) -> void:
+	if current_state in [GameState.PLAYING, GameState.BOSS_INTRO]:
+		kills += 1

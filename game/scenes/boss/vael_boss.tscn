@@ -1,0 +1,70 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/boss/vael_boss.gd" id="1_boss"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="2_health"]
+[ext_resource type="Script" path="res://scripts/components/hurtbox_component.gd" id="3_hurtbox"]
+[ext_resource type="Script" path="res://scripts/components/hitbox_component.gd" id="4_hitbox"]
+[ext_resource type="Shader" path="res://shaders/hit_flash.gdshader" id="5_hit_flash"]
+
+[sub_resource type="CircleShape2D" id="CircleShape_vael_body"]
+radius = 18.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape_vael_hurtbox"]
+radius = 18.0
+height = 54.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape_vael_attack"]
+radius = 26.0
+height = 104.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vael_hit_flash"]
+shader = ExtResource("5_hit_flash")
+shader_parameter/flash_amount = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[node name="VaelTheAshenSovereign" type="CharacterBody2D" groups=["enemies", "bosses"]]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_boss")
+dash_speed = 620.0
+volley_count = 8
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -12)
+texture_filter = 1
+material = SubResource("ShaderMaterial_vael_hit_flash")
+
+[node name="BodyCollision" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape_vael_body")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+max_hp = 450
+
+[node name="HurtboxComponent" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 40
+script = ExtResource("3_hurtbox")
+flash_target = NodePath("../AnimatedSprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent"]
+shape = SubResource("CapsuleShape_vael_hurtbox")
+
+[node name="MeleeHitbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("4_hitbox")
+damage = 22
+parryable = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeHitbox"]
+disabled = true
+shape = SubResource("CapsuleShape_vael_attack")
+
+[node name="EmberLight" type="PointLight2D" parent="."]
+position = Vector2(0, -10)
+color = Color(1, 0.31, 0.08, 1)
+energy = 1.35
+texture_scale = 2.2
+shadow_enabled = true
+shadow_filter = 1

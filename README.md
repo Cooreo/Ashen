@@ -18,6 +18,10 @@ ASHEN is a 2D top-down dark-fantasy action-combat and boss-rush game set in an a
 - `scripts/` — Repository-level scripts and tooling.
 - `raw_assets/` — Source assets before they are integrated into the game.
 
-## Build Target
+## Builds & CI/CD
 
-The planned build target is **Godot 4.3 or newer**, with exports for **Windows (`.exe`)** and **HTML5 Web**.
+GitHub Actions validates the Godot 4.3 project and builds Windows x86_64 and Web exports on pushes to `main` or `arena/**` branches, pull requests to `main`, version tags (`v*`), and manual dispatches. Download the Windows executable and ZIP package from the workflow run's **Actions → Artifacts** section. Pushing a `v*` tag also publishes a GitHub Release with both Windows files.
+
+To publish the Web build, open **Settings → Pages** and set **Source** to **GitHub Actions**. Successful builds on `main` deploy the Web preview to GitHub Pages.
+
+To customize gameplay, enemy stats, or sprites locally, open `game/project.godot` in Godot 4.3 or newer. The export presets are in `game/export_presets.cfg`.
