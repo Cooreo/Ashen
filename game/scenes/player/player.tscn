@@ -19,7 +19,7 @@ height = 64.0
 
 [node name="Player" type="CharacterBody2D" groups=["player"]]
 collision_layer = 2
-collision_mask = 1
+collision_mask = 65
 script = ExtResource("1_player")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
@@ -43,7 +43,7 @@ shape = SubResource("CapsuleShape_player_hurtbox")
 
 [node name="HitboxComponent" type="Area2D" parent="."]
 collision_layer = 8
-collision_mask = 4
+collision_mask = 68
 script = ExtResource("4_hitbox")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent"]
@@ -53,7 +53,7 @@ shape = SubResource("CapsuleShape_player_hitbox")
 [node name="CameraRig" type="Camera2D" parent="."]
 limit_left = 0
 limit_top = 0
-limit_right = 1792
-limit_bottom = 1024
+limit_right = 2048
+limit_bottom = 1536
 position_smoothing_enabled = false
 script = ExtResource("5_camera")

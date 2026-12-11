@@ -32,6 +32,9 @@ func _ready() -> void:
 
 
 func _process_ai(delta: float) -> void:
+	if GameManager.current_state != GameManager.GameState.PLAYING:
+		velocity = Vector2.ZERO
+		return
 	var target := get_player()
 	if target == null or _phase_transitioning:
 		return

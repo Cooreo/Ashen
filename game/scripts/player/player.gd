@@ -60,6 +60,9 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if _dead:
 		return
+	if GameManager.current_state != GameManager.GameState.PLAYING:
+		velocity = Vector2.ZERO
+		return
 
 	var lance_was_active := _lance_remaining > 0.0
 	_tick_timers(delta)
