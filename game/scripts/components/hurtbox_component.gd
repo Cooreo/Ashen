@@ -33,9 +33,7 @@ func _on_area_entered(area: Area2D) -> void:
 		return
 
 	var hitbox := area as HitboxComponent
-	if hitbox.damage <= 0 or health_component.current_hp <= 0:
-		return
-	if _is_own_hitbox(hitbox):
+	if hitbox.damage <= 0 or health_component.current_hp <= 0 or _is_own_hitbox(hitbox):
 		return
 
 	if hitbox.parryable and is_parrying:
@@ -48,6 +46,13 @@ func _on_area_entered(area: Area2D) -> void:
 	if health_component.is_invulnerable:
 		return
 
+	var damage_target := health_component.get_parent()
+	if damage_target != null and damage_target.has_method("blocks_hit"):
+		if damage_target.blocks_hit(hitbox):
+			if damage_target.has_method("on_hit_blocked"):
+				damage_target.on_hit_blocked(hitbox)
+			return
+
 	var damage_dealt := health_component.take_damage(hitbox.damage)
 	if damage_dealt <= 0:
 		return
@@ -59,8 +64,6 @@ func _on_area_entered(area: Area2D) -> void:
 		if target_node == null:
 			target_node = health_component
 		hitbox.target_killed.emit(target_node)
-		if target_node.is_in_group("enemies"):
-			SignalBus.enemy_killed.emit(target_node, global_position)
 
 
 func _resolve_health_component() -> void:

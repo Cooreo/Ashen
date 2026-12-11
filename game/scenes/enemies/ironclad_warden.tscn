@@ -1,0 +1,68 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/ironclad_warden.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="2_health"]
+[ext_resource type="Script" path="res://scripts/components/hurtbox_component.gd" id="3_hurtbox"]
+[ext_resource type="Script" path="res://scripts/components/hitbox_component.gd" id="4_hitbox"]
+
+[sub_resource type="CircleShape2D" id="CircleShape_warden_body"]
+radius = 15.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape_warden_hurtbox"]
+radius = 14.0
+height = 42.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape_warden_attack"]
+radius = 22.0
+height = 74.0
+
+[node name="IroncladWarden" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_enemy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -8)
+texture_filter = 1
+
+[node name="BodyCollision" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape_warden_body")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+max_hp = 90
+
+[node name="HurtboxComponent" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 40
+script = ExtResource("3_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent"]
+shape = SubResource("CapsuleShape_warden_hurtbox")
+
+[node name="MeleeHitbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("4_hitbox")
+damage = 25
+parryable = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeHitbox"]
+disabled = true
+shape = SubResource("CapsuleShape_warden_attack")
+
+[node name="BlockSparks" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 18
+lifetime = 0.32
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(1, 0)
+spread = 160.0
+gravity = Vector2(0, 90)
+initial_velocity_min = 60.0
+initial_velocity_max = 170.0
+scale_amount_min = 0.8
+scale_amount_max = 1.8
+color = Color(0.72, 0.88, 1, 1)
+z_index = 3

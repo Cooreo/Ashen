@@ -240,8 +240,11 @@ func _on_hitbox_target_killed(_target: Node) -> void:
 		health_component.heal(SOUL_LANCE_HEAL_ON_KILL)
 
 
-func _on_parried(_enemy_hitbox: HitboxComponent) -> void:
+func _on_parried(enemy_hitbox: HitboxComponent) -> void:
 	_parry_succeeded = true
+	var attacker_node := enemy_hitbox.get_parent()
+	if attacker_node != null and attacker_node.has_method("on_parried"):
+		attacker_node.on_parried(_get_aim_direction())
 	_parry_window_remaining = 0.0
 	_parry_recovery_remaining = 0.0
 	hurtbox.is_parrying = false

@@ -35,7 +35,7 @@ max_hp = 100
 
 [node name="HurtboxComponent" type="Area2D" parent="."]
 collision_layer = 2
-collision_mask = 16
+collision_mask = 48
 script = ExtResource("3_hurtbox")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent"]
