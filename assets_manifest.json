@@ -1,0 +1,950 @@
+{
+  "budget_total": 10,
+  "chroma_key_hex": "#00FF00",
+  "default_resolution": [
+    1024,
+    1024
+  ],
+  "sheets": [
+    {
+      "id": "01",
+      "raw_filename": "raw_assets/01_player_sheet.png",
+      "grid": {
+        "rows": 4,
+        "cols": 4,
+        "cell_width": 256,
+        "cell_height": 256
+      },
+      "prompt": "2D top-down dark fantasy pixel art sprite sheet, crisp pixel edges and dark outlines. Exactly 16 distinct sprites, one centered inside each cell of an invisible 4x4 grid in row-major order; use generous padding so every sprite stays fully within its 256x256 cell and never touches cell borders. The entire 1024x1024 canvas must have a flat, perfectly solid #00FF00 neon green chroma-key background, with zero shadows or gradients on the background. Keep sprites crisp with zero green tint or green spill on sprites. Create one coherent playable cathedral warrior in dark, ash-stained armor carrying a greatsword. Arrange, in row-major cell order, four distinct idle poses, four readable running poses, four consecutive greatsword attack poses, two ember-parry poses, one shadow-dash pose, and one death pose. Keep silhouette, costume, weapon, scale, and palette consistent across all animation frames; make each frame independently readable.",
+      "negative_prompt": "anti-aliased green edges, soft shadows on background, gradient background, overlapping sprites, grid lines, text, watermarks, 3d render, blurry",
+      "slices": [
+        {
+          "index": 0,
+          "output_path": "game/assets/player/player_idle_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 1,
+          "output_path": "game/assets/player/player_idle_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 2,
+          "output_path": "game/assets/player/player_idle_2.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 3,
+          "output_path": "game/assets/player/player_idle_3.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 4,
+          "output_path": "game/assets/player/player_run_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 5,
+          "output_path": "game/assets/player/player_run_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 6,
+          "output_path": "game/assets/player/player_run_2.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 7,
+          "output_path": "game/assets/player/player_run_3.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 8,
+          "output_path": "game/assets/player/player_attack_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 9,
+          "output_path": "game/assets/player/player_attack_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 10,
+          "output_path": "game/assets/player/player_attack_2.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 11,
+          "output_path": "game/assets/player/player_attack_3.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 12,
+          "output_path": "game/assets/player/player_parry_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 13,
+          "output_path": "game/assets/player/player_parry_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 14,
+          "output_path": "game/assets/player/player_dash_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 15,
+          "output_path": "game/assets/player/player_death_0.png",
+          "trim_and_pad": true
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "raw_filename": "raw_assets/02_weapons_fx_sheet.png",
+      "grid": {
+        "rows": 4,
+        "cols": 4,
+        "cell_width": 256,
+        "cell_height": 256
+      },
+      "prompt": "2D top-down dark fantasy pixel art sprite sheet, crisp pixel edges and dark outlines. Exactly 16 distinct sprites, one centered inside each cell of an invisible 4x4 grid in row-major order; use generous padding so every sprite stays fully within its 256x256 cell and never touches cell borders. The entire 1024x1024 canvas must have a flat, perfectly solid #00FF00 neon green chroma-key background, with zero shadows or gradients on the background. Keep sprites crisp with zero green tint or green spill on sprites. Create four-frame effects sequences in row-major order: a pale steel crescent greatsword slash, a bright ember parry burst, a long piercing ash-and-soul beam with a distinct lance tip and trailing energy, and a compact cinder explosion. Each sequence should have four clearly different stages of motion or dissipation, with sharp pixel clusters and no character or scenery.",
+      "negative_prompt": "anti-aliased green edges, soft shadows on background, gradient background, overlapping sprites, grid lines, text, watermarks, 3d render, blurry",
+      "slices": [
+        {
+          "index": 0,
+          "output_path": "game/assets/fx/slash_arc_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 1,
+          "output_path": "game/assets/fx/slash_arc_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 2,
+          "output_path": "game/assets/fx/slash_arc_2.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 3,
+          "output_path": "game/assets/fx/slash_arc_3.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 4,
+          "output_path": "game/assets/fx/parry_burst_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 5,
+          "output_path": "game/assets/fx/parry_burst_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 6,
+          "output_path": "game/assets/fx/parry_burst_2.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 7,
+          "output_path": "game/assets/fx/parry_burst_3.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 8,
+          "output_path": "game/assets/fx/soul_lance_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 9,
+          "output_path": "game/assets/fx/soul_lance_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 10,
+          "output_path": "game/assets/fx/soul_lance_2.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 11,
+          "output_path": "game/assets/fx/soul_lance_3.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 12,
+          "output_path": "game/assets/fx/cinder_explosion_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 13,
+          "output_path": "game/assets/fx/cinder_explosion_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 14,
+          "output_path": "game/assets/fx/cinder_explosion_2.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 15,
+          "output_path": "game/assets/fx/cinder_explosion_3.png",
+          "trim_and_pad": true
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "raw_filename": "raw_assets/03_enemy_husk_sheet.png",
+      "grid": {
+        "rows": 4,
+        "cols": 4,
+        "cell_width": 256,
+        "cell_height": 256
+      },
+      "prompt": "2D top-down dark fantasy pixel art sprite sheet, crisp pixel edges and dark outlines. Exactly 16 distinct sprites, one centered inside each cell of an invisible 4x4 grid in row-major order; use generous padding so every sprite stays fully within its 256x256 cell and never touches cell borders. The entire 1024x1024 canvas must have a flat, perfectly solid #00FF00 neon green chroma-key background, with zero shadows or gradients on the background. Keep sprites crisp with zero green tint or green spill on sprites. Design one fast ash husk swordsman, a gaunt undead cathedral guard with ragged dark armor and restrained ember-red accents. Show four idle frames, four running frames, four lunge-and-sword attack frames with a readable red telegraph, one hurt pose, then three sequential crumbling death poses in row-major order. Maintain the same recognizable proportions and equipment throughout.",
+      "negative_prompt": "anti-aliased green edges, soft shadows on background, gradient background, overlapping sprites, grid lines, text, watermarks, 3d render, blurry",
+      "slices": [
+        {
+          "index": 0,
+          "output_path": "game/assets/enemies/husk_idle_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 1,
+          "output_path": "game/assets/enemies/husk_idle_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 2,
+          "output_path": "game/assets/enemies/husk_idle_2.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 3,
+          "output_path": "game/assets/enemies/husk_idle_3.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 4,
+          "output_path": "game/assets/enemies/husk_run_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 5,
+          "output_path": "game/assets/enemies/husk_run_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 6,
+          "output_path": "game/assets/enemies/husk_run_2.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 7,
+          "output_path": "game/assets/enemies/husk_run_3.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 8,
+          "output_path": "game/assets/enemies/husk_attack_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 9,
+          "output_path": "game/assets/enemies/husk_attack_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 10,
+          "output_path": "game/assets/enemies/husk_attack_2.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 11,
+          "output_path": "game/assets/enemies/husk_attack_3.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 12,
+          "output_path": "game/assets/enemies/husk_hurt_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 13,
+          "output_path": "game/assets/enemies/husk_death_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 14,
+          "output_path": "game/assets/enemies/husk_death_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 15,
+          "output_path": "game/assets/enemies/husk_death_2.png",
+          "trim_and_pad": true
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "raw_filename": "raw_assets/04_enemy_acolyte_sheet.png",
+      "grid": {
+        "rows": 4,
+        "cols": 4,
+        "cell_width": 256,
+        "cell_height": 256
+      },
+      "prompt": "2D top-down dark fantasy pixel art sprite sheet, crisp pixel edges and dark outlines. Exactly 16 distinct sprites, one centered inside each cell of an invisible 4x4 grid in row-major order; use generous padding so every sprite stays fully within its 256x256 cell and never touches cell borders. The entire 1024x1024 canvas must have a flat, perfectly solid #00FF00 neon green chroma-key background, with zero shadows or gradients on the background. Keep sprites crisp with zero green tint or green spill on sprites. Design one floating ranged cultist enemy in layered charcoal robes, a concealed face, and small ember-orange details. Arrange four hovering idle frames, four distinct drifting or teleporting movement frames, four spell-cast frames that conjure a compact ember fireball, one hurt pose, and three sequential dissolving death frames in row-major order. Keep the cultist's silhouette and robe details consistent.",
+      "negative_prompt": "anti-aliased green edges, soft shadows on background, gradient background, overlapping sprites, grid lines, text, watermarks, 3d render, blurry",
+      "slices": [
+        {
+          "index": 0,
+          "output_path": "game/assets/enemies/acolyte_idle_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 1,
+          "output_path": "game/assets/enemies/acolyte_idle_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 2,
+          "output_path": "game/assets/enemies/acolyte_idle_2.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 3,
+          "output_path": "game/assets/enemies/acolyte_idle_3.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 4,
+          "output_path": "game/assets/enemies/acolyte_move_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 5,
+          "output_path": "game/assets/enemies/acolyte_move_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 6,
+          "output_path": "game/assets/enemies/acolyte_move_2.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 7,
+          "output_path": "game/assets/enemies/acolyte_move_3.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 8,
+          "output_path": "game/assets/enemies/acolyte_cast_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 9,
+          "output_path": "game/assets/enemies/acolyte_cast_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 10,
+          "output_path": "game/assets/enemies/acolyte_cast_2.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 11,
+          "output_path": "game/assets/enemies/acolyte_cast_3.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 12,
+          "output_path": "game/assets/enemies/acolyte_hurt_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 13,
+          "output_path": "game/assets/enemies/acolyte_death_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 14,
+          "output_path": "game/assets/enemies/acolyte_death_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 15,
+          "output_path": "game/assets/enemies/acolyte_death_2.png",
+          "trim_and_pad": true
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "raw_filename": "raw_assets/05_enemy_warden_sheet.png",
+      "grid": {
+        "rows": 4,
+        "cols": 4,
+        "cell_width": 256,
+        "cell_height": 256
+      },
+      "prompt": "2D top-down dark fantasy pixel art sprite sheet, crisp pixel edges and dark outlines. Exactly 16 distinct sprites, one centered inside each cell of an invisible 4x4 grid in row-major order; use generous padding so every sprite stays fully within its 256x256 cell and never touches cell borders. The entire 1024x1024 canvas must have a flat, perfectly solid #00FF00 neon green chroma-key background, with zero shadows or gradients on the background. Keep sprites crisp with zero green tint or green spill on sprites. Design one imposing ironclad cathedral warden, a heavy halberdier in bulky dark iron plate with a prominent frontal shield and long halberd. Show four idle stances, four heavy walking frames, four wind-up-to-ground-slam attack frames, one clearly off-balance stagger pose with a damaged shield, and three sequential death poses in row-major order. Preserve armor, shield, weapon, and proportions across frames.",
+      "negative_prompt": "anti-aliased green edges, soft shadows on background, gradient background, overlapping sprites, grid lines, text, watermarks, 3d render, blurry",
+      "slices": [
+        {
+          "index": 0,
+          "output_path": "game/assets/enemies/warden_idle_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 1,
+          "output_path": "game/assets/enemies/warden_idle_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 2,
+          "output_path": "game/assets/enemies/warden_idle_2.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 3,
+          "output_path": "game/assets/enemies/warden_idle_3.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 4,
+          "output_path": "game/assets/enemies/warden_walk_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 5,
+          "output_path": "game/assets/enemies/warden_walk_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 6,
+          "output_path": "game/assets/enemies/warden_walk_2.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 7,
+          "output_path": "game/assets/enemies/warden_walk_3.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 8,
+          "output_path": "game/assets/enemies/warden_slam_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 9,
+          "output_path": "game/assets/enemies/warden_slam_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 10,
+          "output_path": "game/assets/enemies/warden_slam_2.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 11,
+          "output_path": "game/assets/enemies/warden_slam_3.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 12,
+          "output_path": "game/assets/enemies/warden_stagger_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 13,
+          "output_path": "game/assets/enemies/warden_death_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 14,
+          "output_path": "game/assets/enemies/warden_death_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 15,
+          "output_path": "game/assets/enemies/warden_death_2.png",
+          "trim_and_pad": true
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "raw_filename": "raw_assets/06_boss_sovereign_sheet.png",
+      "grid": {
+        "rows": 4,
+        "cols": 4,
+        "cell_width": 256,
+        "cell_height": 256
+      },
+      "prompt": "2D top-down dark fantasy pixel art sprite sheet, crisp pixel edges and dark outlines. Exactly 16 distinct sprites, one centered inside each cell of an invisible 4x4 grid in row-major order; use generous padding so every sprite stays fully within its 256x256 cell and never touches cell borders. The entire 1024x1024 canvas must have a flat, perfectly solid #00FF00 neon green chroma-key background, with zero shadows or gradients on the background. Keep sprites crisp with zero green tint or green spill on sprites. Depict Vael, the Ashen Sovereign, as one imposing dark-fantasy cathedral boss: a towering crowned figure in charred royal armor wielding a massive greatsword with restrained orange ember and violet accents. Arrange four idle frames, four sweeping slash frames, four airborne leap-and-slam frames, one dramatic Kindled Ruin phase-two transformation pose, one stagger pose, and two sequential death poses in row-major order. Keep identity and design consistent.",
+      "negative_prompt": "anti-aliased green edges, soft shadows on background, gradient background, overlapping sprites, grid lines, text, watermarks, 3d render, blurry",
+      "slices": [
+        {
+          "index": 0,
+          "output_path": "game/assets/boss/boss_idle_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 1,
+          "output_path": "game/assets/boss/boss_idle_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 2,
+          "output_path": "game/assets/boss/boss_idle_2.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 3,
+          "output_path": "game/assets/boss/boss_idle_3.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 4,
+          "output_path": "game/assets/boss/boss_slash_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 5,
+          "output_path": "game/assets/boss/boss_slash_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 6,
+          "output_path": "game/assets/boss/boss_slash_2.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 7,
+          "output_path": "game/assets/boss/boss_slash_3.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 8,
+          "output_path": "game/assets/boss/boss_leap_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 9,
+          "output_path": "game/assets/boss/boss_leap_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 10,
+          "output_path": "game/assets/boss/boss_leap_2.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 11,
+          "output_path": "game/assets/boss/boss_leap_3.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 12,
+          "output_path": "game/assets/boss/boss_phase2_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 13,
+          "output_path": "game/assets/boss/boss_stagger_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 14,
+          "output_path": "game/assets/boss/boss_death_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 15,
+          "output_path": "game/assets/boss/boss_death_1.png",
+          "trim_and_pad": true
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "raw_filename": "raw_assets/07_projectiles_hazards_sheet.png",
+      "grid": {
+        "rows": 4,
+        "cols": 4,
+        "cell_width": 256,
+        "cell_height": 256
+      },
+      "prompt": "2D top-down dark fantasy pixel art sprite sheet, crisp pixel edges and dark outlines. Exactly 16 distinct sprites, one centered inside each cell of an invisible 4x4 grid in row-major order; use generous padding so every sprite stays fully within its 256x256 cell and never touches cell borders. The entire 1024x1024 canvas must have a flat, perfectly solid #00FF00 neon green chroma-key background, with zero shadows or gradients on the background. Keep sprites crisp with zero green tint or green spill on sprites. Create isolated projectile and hazard sprites in row-major order: four ember fireball animation frames, four ominous dark-flame skull projectile frames, four expanding cinder shockwave-ring frames, two molten floor fissure states, and two glowing ember-orb states. Use bold readable silhouettes, distinct warm orange and deep violet effects, and consistent pixel-art rendering; no characters or environment beyond each hazard itself.",
+      "negative_prompt": "anti-aliased green edges, soft shadows on background, gradient background, overlapping sprites, grid lines, text, watermarks, 3d render, blurry",
+      "slices": [
+        {
+          "index": 0,
+          "output_path": "game/assets/fx/fireball_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 1,
+          "output_path": "game/assets/fx/fireball_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 2,
+          "output_path": "game/assets/fx/fireball_2.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 3,
+          "output_path": "game/assets/fx/fireball_3.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 4,
+          "output_path": "game/assets/fx/dark_skull_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 5,
+          "output_path": "game/assets/fx/dark_skull_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 6,
+          "output_path": "game/assets/fx/dark_skull_2.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 7,
+          "output_path": "game/assets/fx/dark_skull_3.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 8,
+          "output_path": "game/assets/fx/shockwave_ring_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 9,
+          "output_path": "game/assets/fx/shockwave_ring_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 10,
+          "output_path": "game/assets/fx/shockwave_ring_2.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 11,
+          "output_path": "game/assets/fx/shockwave_ring_3.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 12,
+          "output_path": "game/assets/fx/molten_fissure_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 13,
+          "output_path": "game/assets/fx/molten_fissure_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 14,
+          "output_path": "game/assets/fx/ember_orb_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 15,
+          "output_path": "game/assets/fx/ember_orb_1.png",
+          "trim_and_pad": true
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "raw_filename": "raw_assets/08_environment_tiles_sheet.png",
+      "grid": {
+        "rows": 4,
+        "cols": 4,
+        "cell_width": 256,
+        "cell_height": 256
+      },
+      "prompt": "2D top-down dark fantasy pixel art sprite sheet, crisp pixel edges and dark outlines. Exactly 16 distinct sprites, one centered inside each cell of an invisible 4x4 grid in row-major order; use generous padding so every sprite stays fully within its 256x256 cell and never touches cell borders. The entire 1024x1024 canvas must have a flat, perfectly solid #00FF00 neon green chroma-key background, with zero shadows or gradients on the background. Keep sprites crisp with zero green tint or green spill on sprites. Create four distinct seamless-looking stone flagstone floor tile variants, four ash-drift floor tile variants, four dark ruined-cathedral stone wall tile variants, and four circular occult rune-floor tile variants, in that row-major order. Each tile is a single square top-down environment sprite with clear pixel-art texture and a cohesive charcoal-gray, ash, and muted ember palette. Keep tile edges intentionally usable for modular placement.",
+      "negative_prompt": "anti-aliased green edges, soft shadows on background, gradient background, overlapping sprites, grid lines, text, watermarks, 3d render, blurry",
+      "slices": [
+        {
+          "index": 0,
+          "output_path": "game/assets/tiles/floor_stone_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 1,
+          "output_path": "game/assets/tiles/floor_stone_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 2,
+          "output_path": "game/assets/tiles/floor_stone_2.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 3,
+          "output_path": "game/assets/tiles/floor_stone_3.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 4,
+          "output_path": "game/assets/tiles/floor_ash_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 5,
+          "output_path": "game/assets/tiles/floor_ash_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 6,
+          "output_path": "game/assets/tiles/floor_ash_2.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 7,
+          "output_path": "game/assets/tiles/floor_ash_3.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 8,
+          "output_path": "game/assets/tiles/wall_stone_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 9,
+          "output_path": "game/assets/tiles/wall_stone_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 10,
+          "output_path": "game/assets/tiles/wall_stone_2.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 11,
+          "output_path": "game/assets/tiles/wall_stone_3.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 12,
+          "output_path": "game/assets/tiles/rune_circle_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 13,
+          "output_path": "game/assets/tiles/rune_circle_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 14,
+          "output_path": "game/assets/tiles/rune_circle_2.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 15,
+          "output_path": "game/assets/tiles/rune_circle_3.png",
+          "trim_and_pad": true
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "raw_filename": "raw_assets/09_props_decor_sheet.png",
+      "grid": {
+        "rows": 4,
+        "cols": 4,
+        "cell_width": 256,
+        "cell_height": 256
+      },
+      "prompt": "2D top-down dark fantasy pixel art sprite sheet, crisp pixel edges and dark outlines. Exactly 16 distinct sprites, one centered inside each cell of an invisible 4x4 grid in row-major order; use generous padding so every sprite stays fully within its 256x256 cell and never touches cell borders. The entire 1024x1024 canvas must have a flat, perfectly solid #00FF00 neon green chroma-key background, with zero shadows or gradients on the background. Keep sprites crisp with zero green tint or green spill on sprites. Create top-down ruined-cathedral prop sprites in row-major order: four distinct small lit brazier variants; one intact stone pillar; one ruined pillar; one knight statue; one ritual altar; one intact urn; one broken urn; one bone pile; one candelabra; one closed iron gate; one open iron gate; one tattered banner; and one stone archway. Give each prop a distinct, clean silhouette in crisp dark-fantasy pixel art, with controlled orange fire accents.",
+      "negative_prompt": "anti-aliased green edges, soft shadows on background, gradient background, overlapping sprites, grid lines, text, watermarks, 3d render, blurry",
+      "slices": [
+        {
+          "index": 0,
+          "output_path": "game/assets/props/brazier_lit_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 1,
+          "output_path": "game/assets/props/brazier_lit_1.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 2,
+          "output_path": "game/assets/props/brazier_lit_2.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 3,
+          "output_path": "game/assets/props/brazier_lit_3.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 4,
+          "output_path": "game/assets/props/pillar_intact_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 5,
+          "output_path": "game/assets/props/pillar_ruined_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 6,
+          "output_path": "game/assets/props/statue_knight_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 7,
+          "output_path": "game/assets/props/altar_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 8,
+          "output_path": "game/assets/props/urn_intact_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 9,
+          "output_path": "game/assets/props/urn_broken_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 10,
+          "output_path": "game/assets/props/bone_pile_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 11,
+          "output_path": "game/assets/props/candelabra_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 12,
+          "output_path": "game/assets/props/iron_gate_closed_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 13,
+          "output_path": "game/assets/props/iron_gate_open_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 14,
+          "output_path": "game/assets/props/banner_tattered_0.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 15,
+          "output_path": "game/assets/props/archway_0.png",
+          "trim_and_pad": true
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "raw_filename": "raw_assets/10_ui_hud_sheet.png",
+      "grid": {
+        "rows": 4,
+        "cols": 4,
+        "cell_width": 256,
+        "cell_height": 256
+      },
+      "prompt": "2D top-down dark fantasy pixel art sprite sheet, crisp pixel edges and dark outlines. Exactly 16 distinct sprites, one centered inside each cell of an invisible 4x4 grid in row-major order; use generous padding so every sprite stays fully within its 256x256 cell and never touches cell borders. The entire 1024x1024 canvas must have a flat, perfectly solid #00FF00 neon green chroma-key background, with zero shadows or gradients on the background. Keep sprites crisp with zero green tint or green spill on sprites. Create sixteen distinct dark-fantasy HUD icons in row-major order: full, half, and empty hearts; parry shield; empty, charging, and full ember gauge orbs; Soul-Lance icon; boss skull icon; crown emblem; dash icon; sword icon; and top-left, top-right, bottom-left, bottom-right ornamental UI frame corners. Use bold legible shapes, consistent crisp pixel-art linework, restrained ash-gray and ember-orange accents, and no lettering.",
+      "negative_prompt": "anti-aliased green edges, soft shadows on background, gradient background, overlapping sprites, grid lines, text, watermarks, 3d render, blurry",
+      "slices": [
+        {
+          "index": 0,
+          "output_path": "game/assets/ui/heart_full.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 1,
+          "output_path": "game/assets/ui/heart_half.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 2,
+          "output_path": "game/assets/ui/heart_empty.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 3,
+          "output_path": "game/assets/ui/shield_parry_icon.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 4,
+          "output_path": "game/assets/ui/ember_orb_empty.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 5,
+          "output_path": "game/assets/ui/ember_orb_charging.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 6,
+          "output_path": "game/assets/ui/ember_orb_full.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 7,
+          "output_path": "game/assets/ui/soul_lance_icon.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 8,
+          "output_path": "game/assets/ui/boss_skull_icon.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 9,
+          "output_path": "game/assets/ui/crown_emblem.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 10,
+          "output_path": "game/assets/ui/dash_icon.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 11,
+          "output_path": "game/assets/ui/sword_icon.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 12,
+          "output_path": "game/assets/ui/frame_corner_tl.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 13,
+          "output_path": "game/assets/ui/frame_corner_tr.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 14,
+          "output_path": "game/assets/ui/frame_corner_bl.png",
+          "trim_and_pad": true
+        },
+        {
+          "index": 15,
+          "output_path": "game/assets/ui/frame_corner_br.png",
+          "trim_and_pad": true
+        }
+      ]
+    }
+  ]
+}
