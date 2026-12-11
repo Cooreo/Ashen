@@ -1,0 +1,53 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/combat_sandbox.gd" id="1_sandbox"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="3_health"]
+[ext_resource type="Script" path="res://scripts/components/hurtbox_component.gd" id="4_hurtbox"]
+[ext_resource type="Script" path="res://scripts/components/hitbox_component.gd" id="5_hitbox"]
+[ext_resource type="Texture2D" path="res://assets/enemies/husk_idle_0.png" id="6_dummy_texture"]
+
+[sub_resource type="CircleShape2D" id="CircleShape_dummy_hurtbox"]
+radius = 20.0
+
+[sub_resource type="CircleShape2D" id="CircleShape_dummy_hitbox"]
+radius = 24.0
+
+[node name="CombatSandbox" type="Node2D"]
+script = ExtResource("1_sandbox")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(420, 512)
+
+[node name="TestDummy" type="Node2D" parent="." groups=["enemies"]]
+position = Vector2(950, 512)
+
+[node name="Sprite2D" type="Sprite2D" parent="TestDummy"]
+position = Vector2(0, -5)
+texture = ExtResource("6_dummy_texture")
+texture_filter = 1
+
+[node name="HealthComponent" type="Node" parent="TestDummy"]
+script = ExtResource("3_health")
+max_hp = 80
+
+[node name="HurtboxComponent" type="Area2D" parent="TestDummy"]
+collision_layer = 4
+collision_mask = 8
+script = ExtResource("4_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestDummy/HurtboxComponent"]
+shape = SubResource("CircleShape_dummy_hurtbox")
+
+[node name="EnemyHitbox" type="Area2D" parent="TestDummy"]
+position = Vector2(0, 12)
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("5_hitbox")
+damage = 12
+knockback_force = 90.0
+parryable = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestDummy/EnemyHitbox"]
+disabled = true
+shape = SubResource("CircleShape_dummy_hitbox")

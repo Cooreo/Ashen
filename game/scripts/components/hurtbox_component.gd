@@ -2,6 +2,7 @@ class_name HurtboxComponent
 extends Area2D
 
 signal hit_received(hitbox: HitboxComponent, damage_dealt: int)
+signal parried(hitbox: HitboxComponent)
 
 const HIT_FLASH_SHADER: Shader = preload("res://shaders/hit_flash.gdshader")
 
@@ -41,6 +42,7 @@ func _on_area_entered(area: Area2D) -> void:
 		var attacker: Node = hitbox.source_node if hitbox.source_node != null else hitbox.get_parent()
 		SignalBus.parry_succeeded.emit(global_position, attacker)
 		SignalBus.hitstop_requested.emit(0.06, 0.05)
+		parried.emit(hitbox)
 		return
 
 	if health_component.is_invulnerable:
@@ -52,6 +54,13 @@ func _on_area_entered(area: Area2D) -> void:
 
 	_play_hit_flash()
 	hit_received.emit(hitbox, damage_dealt)
+	if health_component.current_hp == 0:
+		var target_node: Node = health_component.get_parent()
+		if target_node == null:
+			target_node = health_component
+		hitbox.target_killed.emit(target_node)
+		if target_node.is_in_group("enemies"):
+			SignalBus.enemy_killed.emit(target_node, global_position)
 
 
 func _resolve_health_component() -> void:

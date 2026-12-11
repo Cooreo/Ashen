@@ -29,6 +29,13 @@ func _ready() -> void:
 	make_current()
 
 
+func set_follow_target(follow_target: Node2D) -> void:
+	target = follow_target
+	var scene_root := get_tree().current_scene
+	if scene_root != null and get_parent() != scene_root:
+		reparent(scene_root, true)
+
+
 func _process(delta: float) -> void:
 	if is_instance_valid(target):
 		var follow_weight := 1.0 - exp(-follow_speed * delta)

@@ -4,6 +4,7 @@ config_version=5
 
 [application]
 config/name="ASHEN"
+run/main_scene="res://scenes/world/combat_sandbox.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 
 [autoload]
